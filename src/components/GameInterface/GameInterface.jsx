@@ -12,13 +12,13 @@ function GameInterface () {
     }
 
     return (
-        <>
+        <div className="game-interface">
             {currentPage === "home" ? (
                 <Home onClick={() => navigate("quiz")} />
             ) : (
                 <QuizUI onClick={() => navigate("home")} />
             )}
-        </>
+        </div>
     );
 }
 
