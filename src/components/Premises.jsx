@@ -1,10 +1,12 @@
 import { useDraggable } from "@dnd-kit/core";
+import "./Premises.css"
 
 export default function Premises({ premise }) {
     const { attributes, listeners, setNodeRef, transform } = useDraggable({
         id: premise.id,
         data: {
-            type: "premise"
+            type: "premise",
+            premise: premise
         }
     });
 
@@ -18,8 +20,8 @@ export default function Premises({ premise }) {
         {...listeners}
         {...attributes}
         style={style}
-        className="draggable">
-            <h1>{premise.symbol}</h1>
+        className="draggable-premise">
+            {premise.id}. {premise.statement}
         </div>
     );
 }

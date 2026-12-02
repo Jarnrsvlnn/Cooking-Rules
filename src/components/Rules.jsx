@@ -20,7 +20,7 @@ export default function Rules ({ rule }) {
         {...listeners}
         {...attributes}
         style={style}
-        className="draggable">
+        className="draggable-rules">
             <h1>{rule.rule}</h1>
         </div>
     );
