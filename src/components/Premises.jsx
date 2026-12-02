@@ -1,19 +1,25 @@
-import { useDroppable } from "@dnd-kit/core";
+import { useDraggable } from "@dnd-kit/core";
 
-export default function Premises() {
-    const { isOver, setNodeRef } = useDroppable({
-        id: "answer-slot"
+export default function Premises({ premise }) {
+    const { attributes, listeners, setNodeRef, transform } = useDraggable({
+        id: premise.id,
+        data: {
+            type: "premise"
+        }
     });
 
-    const style = {
-        backgroundColor: isOver ? "#d1fae5" : "#eeeeee",
-        border: "2px dashed #888",
-        padding: "30px"
-    };
+    const style = transform ? {
+            transform: `translate3d(${transform.x}px, ${transform.y}px, 0)`,
+        } : undefined;
 
     return (
-        <div ref={setNodeRef} style={style}>
-            Drop rule here
+        <div 
+        ref={setNodeRef}
+        {...listeners}
+        {...attributes}
+        style={style}
+        className="draggable">
+            <h1>{premise.symbol}</h1>
         </div>
     );
 }

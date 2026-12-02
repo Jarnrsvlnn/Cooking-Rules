@@ -3,7 +3,7 @@
     color: white;
     padding: 1rem;
     cursor: move;
-    height: 5rem;
-    width: 2rem;
+    min-height: 5rem;
+    width: 12rem;
     margin: 5px;
 }

@@ -1,9 +1,13 @@
 import { useDraggable } from "@dnd-kit/core";
-import "./Draggable.css"
+import "./Rules.css"
 
-export default function Draggable ({ rule }) {
+export default function Rules ({ rule }) {
     const { attributes, listeners, setNodeRef, transform } = useDraggable({
-        id: rule.id
+        id: rule.id,
+        data: {
+            type: "rule",
+            rule: rule
+        }
     })
 
     const style = transform ? {
