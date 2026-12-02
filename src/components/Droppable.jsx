@@ -1,5 +1,5 @@
 import { useDroppable } from "@dnd-kit/core";
-
+import "../pages/QuizUI.css"
 export default function Droppable({ id, accepts, children }) {
     const { isOver, setNodeRef } = useDroppable({
         id: id,
@@ -8,16 +8,8 @@ export default function Droppable({ id, accepts, children }) {
         }
     });
 
-    const style = {
-        backgroundColor: isOver ? "#d1fae5" : "#eeeeee",
-        border: "2px dashed #888",
-        margin: "5px",
-        width: "7rem",
-        height: "4rem"
-    };
-
     return (
-        <div ref={setNodeRef} style={style}>
+        <div ref={setNodeRef} className="inserted-item">
             {children}
         </div>
     );

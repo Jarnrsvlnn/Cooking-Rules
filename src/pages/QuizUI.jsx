@@ -6,19 +6,23 @@ import Premises from "../components/Premises";
 import Droppable from "../components/Droppable";
 
 const ruleList = [
-    { id: crypto.randomUUID(), rule: "Modus Ponens" },
-    { id: crypto.randomUUID(), rule: "Modus Tollens" },
-    { id: crypto.randomUUID(), rule: "Hypothetical Syllogism" },
-    { id: crypto.randomUUID(), rule: "Disjunctive Syllogism" },
-    { id: crypto.randomUUID(), rule: "Constructive Dilemma" },
-    { id: crypto.randomUUID(), rule: "Simplification" },
-    { id: crypto.randomUUID(), rule: "Conjunction" },
-    { id: crypto.randomUUID(), rule: "Addition" },    
+    { id: crypto.randomUUID(), rule: "MP" },
+    { id: crypto.randomUUID(), rule: "MT" },
+    { id: crypto.randomUUID(), rule: "HS" },
+    { id: crypto.randomUUID(), rule: "DS" },    
+    { id: crypto.randomUUID(), rule: "CD" },
+    { id: crypto.randomUUID(), rule: "Simp" },
+    { id: crypto.randomUUID(), rule: "Conj" },
+    { id: crypto.randomUUID(), rule: "Add" },    
 ];
 
-// const data = [
-//     { id: 1, premises: ["pvq", "-p", "q"] }
-// ]
+const problems = [
+    [
+        { id: "1", statement: "P → Q" },
+        { id: "2", statement: "P" },
+        { id: "3", statement: "Q → R" }
+    ],
+];
 
 const QuizUI = ({ onClick }) => {
     const [selectedRule, setSelectedRule] = useState(null)
@@ -42,7 +46,7 @@ const QuizUI = ({ onClick }) => {
             }
 
             if (event.over.id === "premise-2") {
-                updatedSlots["premise-1"] = draggedItem
+                updatedSlots["premise-2"] = draggedItem
             }
 
             if (event.over.id === "rule-slot") {
@@ -58,22 +62,27 @@ const QuizUI = ({ onClick }) => {
             <div className="main-content">
                 <DndContext onDragEnd={handleDragEnd}>
                     <div className="premise-container">
-                        <Droppable id="premise-1" accepts="premise">
-                            <div>{slots["premise-1"] ? slots["premise-1"].premise.statement : "insert premise 1"}</div>
-                        </Droppable>
+                        <div className="pre-defined-premise">
+                            {problems[0].map((premise) => 
+                                <Premises key={premise.id} premise={premise} />
+                            )}
+                        </div>
+                        
+                        <div className="answered-premise">
+                            <Droppable id="premise-1" accepts="premise">
+                                {slots["premise-1"] ? slots["premise-1"].premise.statement : "insert premise 1"}
+                            </Droppable>
 
-                        <Droppable id="premise-2" accepts="premise">
-                            <div>{slots["premise-2"] ? slots["premise-2"].premise.statement : "insert premise 2"}</div>
-                        </Droppable>
+                            <Droppable id="premise-2" accepts="premise">
+                                {slots["premise-2"] ? slots["premise-2"].premise.statement : "insert premise 2"}
+                            </Droppable>
 
-                        <Droppable id="rule-slot" accepts="rule">
-                            <div className="inserted-item">{slots["rule-slot"] ? slots["rule-slot"].rule.rule : "insert rule"}</div>
-                        </Droppable>                    
+                            <Droppable id="rule-slot" accepts="rule">
+                                {slots["rule-slot"] ? slots["rule-slot"].rule.rule : "insert rule"}
+                            </Droppable> 
+                        </div>                   
                     </div>
-                    <div className="rules-container">
-                        {/* {data[0].premises.map(premise => 
-                            <Premises premise={premise}/>
-                        )} */}
+                    <div className="rules-container"> 
 
                         {ruleList.map((rule) =>
                             <Rules key={rule.id} rule={rule}/>
