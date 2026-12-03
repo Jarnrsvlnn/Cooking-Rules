@@ -4,6 +4,7 @@ import { useState } from "react";
 import { DndContext } from "@dnd-kit/core";
 import Premises from "../components/Premises";
 import Droppable from "../components/Droppable";
+import { problems } from "../data/problems";
 
 const ruleList = [
     { id: crypto.randomUUID(), rule: "MP" },
@@ -16,17 +17,9 @@ const ruleList = [
     { id: crypto.randomUUID(), rule: "Add" },    
 ];
 
-const problems = [
-    [
-        { id: "1", statement: "P → Q" },
-        { id: "2", statement: "P" },
-        { id: "3", statement: "Q → R" }
-    ],
-];
-
-const QuizUI = ({ onClick }) => {
-    const [selectedRule, setSelectedRule] = useState(null)
-    const [slots, setSlots] = useState({
+function QuizUI ({ onClick }) {
+    const [premises, setPremises] = useState(problems[0].premises);
+    const [craftingSlot, setCraftingSlot] = useState({
         "premise-1": null,
         "premise-2": null,
         "rule-slot": null
@@ -39,7 +32,7 @@ const QuizUI = ({ onClick }) => {
         if (!droppedZone) return;
 
         if (draggedItem.type === droppedZone.accepts) {
-            const updatedSlots = { ...slots }
+            const updatedSlots = { ...craftingSlot }
 
             if (event.over.id === "premise-1") {
                 updatedSlots["premise-1"] = draggedItem
@@ -53,8 +46,23 @@ const QuizUI = ({ onClick }) => {
                 updatedSlots["rule-slot"] = draggedItem
             }
 
-            setSlots(updatedSlots)
+            setCraftingSlot(updatedSlots)
         }
+    }
+
+    function handleSetPremises(statement, derivedFrom) {
+        if (checkPremiseExists(premises, statement)) return;
+
+        const derivedPremise = {
+            id: crypto.randomUUID(),
+            statement: statement,
+            type: "derived",
+            derivedFrom: derivedFrom
+        }
+
+        const updatedPremise = [...premises, derivedPremise];
+
+        setPremises(updatedPremise)
     }
 
     return (
@@ -63,22 +71,22 @@ const QuizUI = ({ onClick }) => {
                 <DndContext onDragEnd={handleDragEnd}>
                     <div className="premise-container">
                         <div className="pre-defined-premise">
-                            {problems[0].map((premise) => 
+                            {premises.map((premise) => 
                                 <Premises key={premise.id} premise={premise} />
                             )}
                         </div>
                         
                         <div className="answered-premise">
                             <Droppable id="premise-1" accepts="premise">
-                                {slots["premise-1"] ? slots["premise-1"].premise.statement : "insert premise 1"}
+                                {craftingSlot["premise-1"] ? craftingSlot["premise-1"].premise.statement : "insert premise 1"}
                             </Droppable>
 
                             <Droppable id="premise-2" accepts="premise">
-                                {slots["premise-2"] ? slots["premise-2"].premise.statement : "insert premise 2"}
+                                {craftingSlot["premise-2"] ? craftingSlot["premise-2"].premise.statement : "insert premise 2"}
                             </Droppable>
 
                             <Droppable id="rule-slot" accepts="rule">
-                                {slots["rule-slot"] ? slots["rule-slot"].rule.rule : "insert rule"}
+                                {craftingSlot["rule-slot"] ? craftingSlot["rule-slot"].rule.rule : "insert rule"}
                             </Droppable> 
                         </div>                   
                     </div>
@@ -96,4 +104,7 @@ const QuizUI = ({ onClick }) => {
     );
 }
 
+function checkPremiseExists(premises, statement) {
+    return premises.some(premise => premise.statement === statement);
+}
 export default QuizUI
