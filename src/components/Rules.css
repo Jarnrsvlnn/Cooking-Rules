@@ -1,9 +1,13 @@
 .draggable-rules {
-    background-color: black;
-    color: white;
-    padding: 1rem;
-    cursor: move;
-    min-height: 5rem;
-    width: 12rem;
-    margin: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.4rem outset rgb(90, 90, 90);
+    background-color: rgb(203, 203, 203);
+    font-weight: bold;
+    color: black;
+    cursor: move;   
+    margin: 1px;
+    width: 7rem;
+    height: 3rem;
 }

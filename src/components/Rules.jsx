@@ -21,7 +21,7 @@ export default function Rules ({ rule }) {
         {...attributes}
         style={style}
         className="draggable-rules">
-            <h1>{rule.rule}</h1>
-        </div>
+            {rule.rule}
+        </div>  
     );
 }

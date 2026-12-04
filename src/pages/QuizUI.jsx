@@ -5,6 +5,7 @@ import { DndContext } from "@dnd-kit/core";
 import Premises from "../components/Premises";
 import Droppable from "../components/Droppable";
 import { problems } from "../data/problems";
+import { modusPonens } from "../logic/inference";   
 
 const ruleList = [
     { id: crypto.randomUUID(), rule: "MP" },
@@ -23,7 +24,11 @@ function QuizUI ({ onClick }) {
         "premise-1": null,
         "premise-2": null,
         "rule-slot": null
-    })
+    });
+    const [craftingResult, setCraftingResult] = useState({
+        id: "result-1",
+        statement: null
+    });
 
     function handleDragEnd(event) {
         const draggedItem = event.active.data.current;
@@ -32,6 +37,18 @@ function QuizUI ({ onClick }) {
         if (!droppedZone) return;
 
         if (draggedItem.type === droppedZone.accepts) {
+            if (event.over.id === "derived-slot") {
+                handleSetPremises(draggedItem.premise.statement, draggedItem.premise.derivedFrom)
+                setCraftingResult(null)
+                setCraftingSlot({
+                    "premise-1": null,
+                    "premise-2": null,
+                    "rule-slot": null
+                })
+
+                return;
+            }
+
             const updatedSlots = { ...craftingSlot }
 
             if (event.over.id === "premise-1") {
@@ -46,7 +63,12 @@ function QuizUI ({ onClick }) {
                 updatedSlots["rule-slot"] = draggedItem
             }
 
-            setCraftingSlot(updatedSlots)
+            setCraftingResult(null);
+            setCraftingSlot(updatedSlots);
+
+            if (checkCraftingSlots(updatedSlots)) {
+                handleCrafting(updatedSlots);
+            }
         }
     }
 
@@ -65,18 +87,44 @@ function QuizUI ({ onClick }) {
         setPremises(updatedPremise)
     }
 
+    function handleCrafting(slots) {
+        const premise1 = slots["premise-1"].premise.statement;
+        const premise2 = slots["premise-2"].premise.statement;
+        const rule = slots["rule-slot"].rule.rule;
+
+        if (rule === "MP") {
+            const result = modusPonens(premise1, premise2);
+
+            // if result value then update setCraftingResult
+            if (result) {
+                setCraftingResult({
+                    id: crypto.randomUUID(),
+                    statement: result,
+                    derivedFrom: {
+                        premises: [premise1, premise2],
+                        rule: rule
+                    }
+                });
+            }
+        }
+    }
+
     return (
         <div className="quiz-ui">
-            <div className="main-content">
-                <DndContext onDragEnd={handleDragEnd}>
-                    <div className="premise-container">
-                        <div className="pre-defined-premise">
-                            {premises.map((premise) => 
-                                <Premises key={premise.id} premise={premise} />
-                            )}
-                        </div>
-                        
-                        <div className="answered-premise">
+            <DndContext onDragEnd={handleDragEnd}>
+                <div className="premise-container">
+                    <div className="pre-defined-premise">
+                        {premises.map((premise) => 
+                            <div key={premise.id} className="current-premise-display">{premise.statement}</div>
+                        )}
+                    </div>
+
+                    <Droppable id="derived-slot" accepts="derived-premise"></Droppable>
+                </div>
+
+                <div className="crafting-table">
+                    <div className="upper-section">
+                        <div className="craftables">
                             <Droppable id="premise-1" accepts="premise">
                                 {craftingSlot["premise-1"] ? craftingSlot["premise-1"].premise.statement : "insert premise 1"}
                             </Droppable>
@@ -88,18 +136,33 @@ function QuizUI ({ onClick }) {
                             <Droppable id="rule-slot" accepts="rule">
                                 {craftingSlot["rule-slot"] ? craftingSlot["rule-slot"].rule.rule : "insert rule"}
                             </Droppable> 
-                        </div>                   
-                    </div>
-                    <div className="rules-container"> 
+                        </div>
 
-                        {ruleList.map((rule) =>
-                            <Rules key={rule.id} rule={rule}/>
-                        )}
+                        <div className="derived-premise">   
+                            {craftingResult && (
+                                <Premises
+                                    premise={craftingResult}
+                                    type="derived-premise"
+                                />
+                            )}
+                        </div>
                     </div>
-                </DndContext>
-            </div>
 
-            <button onClick={onClick}>Home</button>
+                    <div className="lower-section">
+                        <div className="premise-inventory">
+                            {premises.map((premise) => 
+                                <Premises key={premise.id} premise={premise} type="premise"/>
+                            )}
+                        </div>
+
+                        <div className="rules-inventory"> 
+                            {ruleList.map((rule) =>
+                                <Rules key={rule.id} rule={rule}/>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            </DndContext>
         </div>
     );
 }
@@ -107,4 +170,37 @@ function QuizUI ({ onClick }) {
 function checkPremiseExists(premises, statement) {
     return premises.some(premise => premise.statement === statement);
 }
+
+function getRequiredPremises(rule) {
+    switch (rule) {
+        case "MP":
+        case "MT":
+        case "HS":
+        case "DS":
+        case "CD":
+        case "Conj":
+            return 2;
+
+        case "Simp":
+        case "Add":
+            return 1;
+
+        default:
+            return 0;
+    }
+}
+
+function checkCraftingSlots(craftingSlot) {
+    if (!craftingSlot["rule-slot"]) return false;
+    
+    const rule = craftingSlot["rule-slot"].rule.rule;
+    const premiseCount = getRequiredPremises(rule);
+    
+    if (premiseCount === 0) return false;
+    if (!craftingSlot["premise-1"]) return false;
+    if (premiseCount === 2 && !craftingSlot["premise-2"]) return false;
+        
+    return true;
+}
+
 export default QuizUI
