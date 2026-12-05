@@ -5,7 +5,16 @@ import { DndContext } from "@dnd-kit/core";
 import Premises from "../components/Premises";
 import Droppable from "../components/Droppable";
 import { problems } from "../data/problems";
-import { modusPonens } from "../logic/inference";   
+import { 
+    addition, 
+    conjunction, 
+    constructiveDilemma, 
+    disjunctiveSyllogism, 
+    hypotheticalSyllogism, 
+    modusPonens, 
+    modusTollens, 
+    simplification 
+} from "../logic/inference";   
 
 const ruleList = [
     { id: crypto.randomUUID(), rule: "MP" },
@@ -25,10 +34,9 @@ function QuizUI ({ onClick }) {
         "premise-2": null,
         "rule-slot": null
     });
-    const [craftingResult, setCraftingResult] = useState({
-        id: "result-1",
-        statement: null
-    });
+    const [craftingResult, setCraftingResult] = useState(null);
+    const [showAdditionInput, setShowAdditionInput] = useState(false);
+    const [additionInputValue, setAdditionInputValue] = useState("");
 
     function handleDragEnd(event) {
         const draggedItem = event.active.data.current;
@@ -63,11 +71,17 @@ function QuizUI ({ onClick }) {
                 updatedSlots["rule-slot"] = draggedItem
             }
 
-            setCraftingResult(null);
+            setCraftingResult(null);    
             setCraftingSlot(updatedSlots);
 
             if (checkCraftingSlots(updatedSlots)) {
-                handleCrafting(updatedSlots);
+                const selectedRule = updatedSlots["rule-slot"].rule.rule;
+
+                if (selectedRule === "Add") {
+                    setShowAdditionInput(true);
+                } else {
+                    handleCrafting(updatedSlots);
+                }
             }
         }
     }
@@ -89,24 +103,140 @@ function QuizUI ({ onClick }) {
 
     function handleCrafting(slots) {
         const premise1 = slots["premise-1"].premise.statement;
-        const premise2 = slots["premise-2"].premise.statement;
+        const premise2 = slots["premise-2"] ? slots["premise-2"].premise.statement : null
         const rule = slots["rule-slot"].rule.rule;
+        const requiredPremiseCount = getRequiredPremises(rule)
 
-        if (rule === "MP") {
-            const result = modusPonens(premise1, premise2);
+        if (requiredPremiseCount === 2) {
+            if (rule === "MP") {
+                const result = modusPonens(premise1, premise2);
 
-            // if result value then update setCraftingResult
-            if (result) {
-                setCraftingResult({
-                    id: crypto.randomUUID(),
-                    statement: result,
-                    derivedFrom: {
-                        premises: [premise1, premise2],
-                        rule: rule
-                    }
-                });
+                if (result) {
+                    setCraftingResult({
+                        id: crypto.randomUUID(),
+                        statement: result,
+                        derivedFrom: {
+                            premises: [slots["premise-1"].premise.id, slots["premise-2"].premise.id],
+                            rule: rule  
+                        }
+                    });
+                }
+            }
+
+            if (rule === "MT") {
+                const result = modusTollens(premise1, premise2);
+
+                if (result) {
+                    setCraftingResult({
+                        id: crypto.randomUUID(),
+                        statement: result,
+                        derivedFrom: {
+                            premises: [slots["premise-1"].premise.id, slots["premise-2"].premise.id],
+                            rule: rule
+                        }
+                    });
+                }
+            }
+
+            if (rule === "HS") {
+                const result = hypotheticalSyllogism(premise1, premise2);
+
+                if (result) {
+                    setCraftingResult({
+                        id: crypto.randomUUID(),
+                        statement: result,
+                        derivedFrom: {
+                            premises: [slots["premise-1"].premise.id, slots["premise-2"].premise.id],
+                            rule: rule
+                        }
+                    });
+                }
+            }
+
+            if (rule === "DS") {
+                const result = disjunctiveSyllogism(premise1, premise2);
+
+                if (result) {
+                    setCraftingResult({
+                        id: crypto.randomUUID(),
+                        statement: result,
+                        derivedFrom: {
+                            premises: [slots["premise-1"].premise.id, slots["premise-2"].premise.id],
+                            rule: rule
+                        }
+                    });
+                }
+            }
+
+            if (rule === "CD") {
+                const result = constructiveDilemma(premise1, premise2);
+
+                if (result) {
+                    setCraftingResult({
+                        id: crypto.randomUUID(),
+                        statement: result,
+                        derivedFrom: {
+                            premises: [slots["premise-1"].premise.id, slots["premise-2"].premise.id],
+                            rule: rule
+                        }
+                    });
+                }
+            }
+
+            if (rule === "Conj") {
+                const result = conjunction(premise1, premise2);
+
+                if (result) {
+                    setCraftingResult({
+                        id: crypto.randomUUID(),
+                        statement: result,
+                        derivedFrom: {
+                            premises: [slots["premise-1"].premise.id, slots["premise-2"].premise.id],
+                            rule: rule
+                        }
+                    });
+                }
             }
         }
+
+        if (requiredPremiseCount === 1) {
+            if (rule === "Simp") {
+                const result = simplification(premise1);
+
+                if (result) {
+                    setCraftingResult({
+                        id: crypto.randomUUID(),
+                        statement: result,
+                        derivedFrom: {
+                            premises: [slots["premise-1"].premise.id],
+                            rule: rule
+                        }
+                    });
+                }
+            }
+
+            if (rule === "Add") {
+                const result = addition(premise1, additionInputValue);
+
+                if (result) {
+                    setCraftingResult({
+                        id: crypto.randomUUID(),
+                        statement: result,
+                        derivedFrom: {
+                            premises: [slots["premise-1"].premise.id],
+                            rule: rule
+                        }
+                    });       
+                    
+                    setAdditionInputValue("")
+                    setShowAdditionInput(false)
+                }
+            }
+        }
+    }
+
+    function handleAdditionInput(e) {
+        setAdditionInputValue(e.target.value)
     }
 
     return (
@@ -129,9 +259,19 @@ function QuizUI ({ onClick }) {
                                 {craftingSlot["premise-1"] ? craftingSlot["premise-1"].premise.statement : "insert premise 1"}
                             </Droppable>
 
-                            <Droppable id="premise-2" accepts="premise">
-                                {craftingSlot["premise-2"] ? craftingSlot["premise-2"].premise.statement : "insert premise 2"}
-                            </Droppable>
+                            {showAdditionInput ? (
+                                <input type="text" value={additionInputValue} placeholder="Enter premise" onChange={handleAdditionInput}/>
+                            ) : (
+                                <Droppable id="premise-2" accepts="premise">
+                                    {craftingSlot["premise-2"] ? craftingSlot["premise-2"].premise.statement : "insert premise 2"}
+                                </Droppable>
+                            )}
+                            {showAdditionInput && (
+                                <button onClick={() => handleCrafting(craftingSlot)}>
+                                    Confirm
+                                </button>
+                            )}
+
 
                             <Droppable id="rule-slot" accepts="rule">
                                 {craftingSlot["rule-slot"] ? craftingSlot["rule-slot"].rule.rule : "insert rule"}
