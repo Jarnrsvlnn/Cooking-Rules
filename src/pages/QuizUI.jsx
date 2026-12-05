@@ -8,6 +8,7 @@ import { problems } from "../data/problems";
 import { 
     addition, 
     conjunction, 
+    constructiveDilemma, 
     disjunctiveSyllogism, 
     hypotheticalSyllogism, 
     modusPonens, 
@@ -154,6 +155,21 @@ function QuizUI ({ onClick }) {
 
             if (rule === "DS") {
                 const result = disjunctiveSyllogism(premise1, premise2);
+
+                if (result) {
+                    setCraftingResult({
+                        id: crypto.randomUUID(),
+                        statement: result,
+                        derivedFrom: {
+                            premises: [slots["premise-1"].premise.id, slots["premise-2"].premise.id],
+                            rule: rule
+                        }
+                    });
+                }
+            }
+
+            if (rule === "CD") {
+                const result = constructiveDilemma(premise1, premise2);
 
                 if (result) {
                     setCraftingResult({

@@ -1,37 +1,35 @@
+import { isValidProposition, parseConditional } from "./validationHelper";
+
 export function modusPonens(premise1, premise2) {
-    if (!premise1.includes("→")) return null;
+    const parsedConditional = parseConditional(premise1);
 
-    const parts = premise1.split("→");
+    if (!parsedConditional) return null;
 
-    if (parts.length !== 2) return null;
+    if (premise2.trim !== parsedConditional.antecedent) return null;
 
-    const [ antecedent, consequent ] = parts.map(item => item.trim())
-
-    if (premise2 !== antecedent) return null;
-    
-    return consequent
+    return parsedConditional.consequent;   
 }
 
 export function modusTollens(premise1, premise2) {
-    if (!premise1.includes("→")) return null;
+    const parsedConditional = parseConditional(premise1);
 
-    const parts = premise1.split("→");
+    if (!parsedConditional) return null;
 
-    if (parts.length !== 2) return null;
+    const negatedCons = `-${parsedConditional.consequent}`
 
-    const [ antecedent, consequent ] = parts.map(item => item.trim())
-    const negatedCons = `-${consequent}`
+    if (premise2.trim() !== negatedCons) return null;
 
-    if (premise2 !== negatedCons) return null;
-
-    return "-" + antecedent
+    return `-${parsedConditional.antecedent}`;
 }
 
 export function hypotheticalSyllogism(premise1, premise2) {
-    if (!premise1.includes("→") || !premise2.includes("→")) return null;
+    const parsedCondition1 = parseConditional(premise1);
+    const parsedCondition2 = parseConditional(premise2);
 
-    const [ antecedent1, consequent1 ] = premise1.split("→").map(item => item.trim())
-    const [ antecedent2, consequent2 ] = premise2.split("→").map(item => item.trim())
+    if (!parsedCondition1 || !parsedCondition2) return null;
+
+    const { antecedent: antecedent1, consequent: consequent1 }   = parsedCondition1
+    const { antecedent: antecedent2, consequent: consequent2 } = parsedCondition2
 
     if (consequent1 !== antecedent2) return null;
 
@@ -46,6 +44,23 @@ export function disjunctiveSyllogism(premise1, premise2) {
     if (premise2.split("-").map(item => item.trim())[1] !== antecedent) return null;
 
     return consequent
+}
+
+export function constructiveDilemma(premise1, premise2) {
+    const pattern1 = /^\(([a-zA-Z]) → ([a-zA-Z])\) ∧ \(([a-zA-Z]) → ([a-zA-Z])\)$/;
+    const pattern2 = /^([a-zA-Z]) ∨ ([a-zA-Z])$/;
+
+    const match1 = premise1.trim().match(pattern1);
+    const match2 = premise2.trim().match(pattern2);
+
+    if (!match1 || !match2) return null;
+
+    const [, p, q, r, s] = match1;
+    const [, p2, r2] = match2;
+
+    if (p !== p2 || r !== r2) return null;
+
+    return `${q} ∨ ${s}`;
 }
 
 export function conjunction(premise1, premise2) {
