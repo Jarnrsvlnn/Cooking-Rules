@@ -1,0 +1,13 @@
+.dock-quiz {
+    width: 91px;
+    height: 100px;
+    object-fit: contain;
+    cursor: pointer;
+}
+
+.dock-credits {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    cursor: pointer;
+}

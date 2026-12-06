@@ -1,101 +1,205 @@
+/* The font: the Stardew font has no arrows or logic symbols (→ ∨ ∧ ¬),
+   so the browser uses the next fonts in this list for those characters.
+   ".quiz-ui *" is needed because index.css sets the font on every element. */
+.quiz-ui,
+.quiz-ui * {
+    font-family: "Stardew Valley", "Segoe UI Symbol", "Cambria Math", sans-serif;
+    scrollbar-color: #909090 transparent;
+}
+
+/* The whole quiz fills its window: dark background, two columns side by side */
 .quiz-ui {
     display: flex;
     flex-direction: row;
-    justify-content: center;
-    padding: 1rem;
-    gap: 5rem;
-    border: 1rem ridge rgb(183, 118, 69);
-    background-color: cyan;
-    min-height: 100vh;
+    gap: 16px;
+    padding: 16px;
+    width: 100%;
+    height: 100%;
+    background-color: #303030;
+    color: #fefefe;
+    overflow: auto;   /* scrollbar if the window is too small */
 }
 
+/* ---------- Left column: the premises you already have ---------- */
 .premise-container {
-    padding: 5rem;
-    display: flex;
-    border: 1rem ridge gray;
-    background-color: rgb(203, 203, 203);
+    flex: 0 0 36%;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    width: 50%;
+    gap: 8px;
+    padding: 16px;
+    background-color: rgba(70, 70, 70, 0.95);
+    border-radius: 12px;
+    box-shadow: 7px 0px 18px -1px rgba(0, 0, 0, 0.5);
+}
+
+.pre-defined-premise {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 .current-premise-display {
-    border: 5px ridge gray;
-    background-color: rgb(203, 203, 203);    
-    color: black;
-    margin: 1rem;
-    padding: 0.5rem;
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 20px;
+    color: #fefefe;
+    background-color: #404040;
+    border: 1px solid #ffffff20;
+    border-radius: 8px;
+    transition: 0.2s ease-in-out;
+}
+.current-premise-display:hover {
+    background-color: #90909050;
 }
 
+/* ---------- Right column: the crafting table ---------- */
 .crafting-table {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    border: 1rem ridge gray;
-    background-color: rgb(203, 203, 203);
-    gap: 5rem;
-    padding: 5rem;
+    gap: 20px;
+    padding: 16px;
+    background-color: rgba(70, 70, 70, 0.95);
+    border-radius: 12px;
 }
 
 .upper-section {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 1rem   ;
+    gap: 16px;
 }
 
+/* The box holding premise 1, premise 2 and the rule slot */
 .craftables {
-    border: 5px ridge gray;
-    background-color: rgb(203, 203, 203);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    background-color: #404040;
+    border: 1px solid #ffffff30;
+    border-radius: 12px;
 }
 
+/* The result slot: green dashed box */
 .derived-premise {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: bold;
-    border: 5px ridge gray;
-    background-color: rgb(203, 203, 203);
-    height: 5rem;
-    width: 5rem;
+    min-width: 9rem;
+    min-height: 5rem;
+    padding: 8px;
+    background-color: #25c03c20;
+    border: 2px dashed #25c03c;
+    border-radius: 12px;
 }
 
+/* The result item once it appears (green, so it stands out) */
+.derived-premise .draggable-premise {
+    background-color: #25c03c;
+    border-color: #ffffff;
+}
+
+/* Bottom row: premise inventory and rules inventory */
 .lower-section {
     display: flex;
     flex-direction: row;
-}
-
-.premise-inventory {
-    border: 0.8rem ridge gray;
-    display: flex;
     flex-wrap: wrap;
-    flex-direction: row;
+    gap: 12px;
     width: 100%;
-    margin-right: 1px;
-    padding: 5px;
-    background-color: rgb(175, 175, 175);
 }
 
+.premise-inventory,
 .rules-inventory {
-    border: 0.8rem ridge gray;
+    flex: 1 1 14rem;
     display: flex;
-    flex-wrap: wrap;
     flex-direction: row;
-    width: 100%;
-    padding: 5px;
-    background-color: rgb(175, 175, 175);
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 8px;
+    min-height: 8rem;
+    padding: 10px;
+    background-color: #404040;
+    border: 1px solid #ffffff30;
+    border-radius: 12px;
 }
 
+/* Little labels on each inventory ("::before" adds text with CSS only) */
+.premise-inventory::before,
+.rules-inventory::before {
+    flex: 0 0 100%;
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: #ffffff80;
+}
+.premise-inventory::before { content: "premises"; }
+.rules-inventory::before   { content: "rules"; }
+
+/* The slots where you drop things */
 .inserted-item {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px ridge rgb(90, 90, 90);
-    background-color: rgb(203, 203, 203);
-    font-weight: bold;
-    color: black;
-    height: 3rem;
-    margin: 1px;
-    width: 10rem;
+    min-width: 11rem;
+    min-height: 3rem;
+    padding: 6px 12px;
+    font-size: 20px;
+    text-align: center;
+    color: #fefefe;
+    background-color: #303030;
+    border: 2px dashed #ffffff40;
+    border-radius: 12px;
+    transition: 0.2s ease-in-out;
+}
+.inserted-item:hover {
+    background-color: #90909050;
+}
+/* The empty slot on the left column shows a hint */
+.inserted-item:empty::before {
+    content: "drop result here";
+    color: #ffffff80;
+}
+
+/* The text box and the Confirm button (used by the "Add" rule) */
+.quiz-ui input {
+    min-height: 3rem;
+    padding: 6px 12px;
+    font-size: 20px;
+    color: #fefefe;
+    background-color: #303030;
+    border: 2px dashed #ffffff40;
+    border-radius: 12px;
+    outline: none;
+}
+.quiz-ui input:focus {
+    border-color: #25c03c;
+}
+.quiz-ui button {
+    padding: 8px 14px;
+    font-size: 20px;
+    color: #ffffff;
+    background-color: #25c03c;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    transition: 0.2s ease-in-out;
+}
+.quiz-ui button:hover {
+    filter: brightness(1.15);
+}
+
+
+.premise-container::after {
+    content: "this is a test lol";
+    flex: 1;                           
+    min-height: 220px;                 
+    background-image: url("/img/me.png");
+    background-repeat: no-repeat;
+    background-position: center;       
+    background-size: auto 160%;        
+    image-rendering: pixelated;        
 }
