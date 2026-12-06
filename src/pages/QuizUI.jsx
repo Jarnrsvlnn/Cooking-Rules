@@ -5,6 +5,8 @@ import { DndContext } from "@dnd-kit/core";
 import Premises from "../components/Premises";
 import Droppable from "../components/Droppable";
 import { problems } from "../data/problems";
+import { checkPremiseExists, getRequiredPremises, checkCraftingSlots } from "../components/utils/helper";
+import { ruleList } from "../data/rules";
 import { 
     addition, 
     conjunction, 
@@ -15,17 +17,6 @@ import {
     modusTollens, 
     simplification 
 } from "../logic/inference";   
-
-const ruleList = [
-    { id: crypto.randomUUID(), rule: "MP" },
-    { id: crypto.randomUUID(), rule: "MT" },
-    { id: crypto.randomUUID(), rule: "HS" },
-    { id: crypto.randomUUID(), rule: "DS" },    
-    { id: crypto.randomUUID(), rule: "CD" },
-    { id: crypto.randomUUID(), rule: "Simp" },
-    { id: crypto.randomUUID(), rule: "Conj" },
-    { id: crypto.randomUUID(), rule: "Add" },    
-];
 
 function QuizUI () {
     const [craftingSlot, setCraftingSlot] = useState({
@@ -340,42 +331,6 @@ function QuizUI () {
             </DndContext>
         </div>
     );
-}
-
-function checkPremiseExists(premises, statement) {
-    return premises.some(premise => premise.statement === statement);
-}
-
-function getRequiredPremises(rule) {
-    switch (rule) {
-        case "MP":
-        case "MT":
-        case "HS":
-        case "DS":
-        case "CD":
-        case "Conj":
-            return 2;
-
-        case "Simp":
-        case "Add":
-            return 1;
-
-        default:
-            return 0;
-    }
-}
-
-function checkCraftingSlots(craftingSlot) {
-    if (!craftingSlot["rule-slot"]) return false;
-    
-    const rule = craftingSlot["rule-slot"].rule.rule;
-    const premiseCount = getRequiredPremises(rule);
-    
-    if (premiseCount === 0) return false;
-    if (!craftingSlot["premise-1"]) return false;
-    if (premiseCount === 2 && !craftingSlot["premise-2"]) return false;
-        
-    return true;
 }
 
 export default QuizUI
