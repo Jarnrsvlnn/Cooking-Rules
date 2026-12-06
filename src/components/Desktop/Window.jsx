@@ -17,30 +17,29 @@ export default function Window({ title, opened, zIndex, onFocus, onClose, childr
 
   // Runs when the mouse presses down on the title bar
   function startDrag(e) {
-    // don't drag a maximized window, or when pressing the little buttons
     if (maximized || e.target.closest(".buttons")) return;
 
-    // where the window's corner is on screen right now
-    const box = boxRef.current.getBoundingClientRect();
-    // how far the mouse is from that corner (so the window doesn't jump)
-    const offsetX = e.clientX - box.left;
-    const offsetY = e.clientY - box.top;
+    const box = boxRef.current;
+    const parent = box.offsetParent;
 
-    // every time the mouse moves, put the window at mouse minus offset
+    const boxRect = box.getBoundingClientRect();
+    const parentRect = parent.getBoundingClientRect();
+
+    const offsetX = e.clientX - boxRect.left;
+    const offsetY = e.clientY - boxRect.top;
+
     function onMove(ev) {
       setPos({
-        x: ev.clientX - offsetX,
-        y: Math.max(0, ev.clientY - offsetY), // never above the top of the screen
+        x: ev.clientX - parentRect.left - offsetX,
+        y: Math.max(0, ev.clientY - parentRect.top - offsetY),
       });
     }
 
-    // when the button is released, stop listening
     function onUp() {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
     }
 
-    // listen on the whole page so fast mouse movement doesn't lose the window
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
   }

@@ -1,7 +1,9 @@
 /* The full-screen desktop (sizes copied from the original stardewOS) */
 .desktop {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: 100vh;
+    height: 100%;
     background-image: url("/img/bg.png");
     background-position: center;
     background-repeat: no-repeat;
@@ -10,6 +12,7 @@
     padding: 20px 5px;
     overflow: hidden;
 }
+
 
 /* The title image, centered at the top of the screen */
 .title-logo {

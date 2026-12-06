@@ -1,12 +1,10 @@
 import "./Monitor.css";
-import GameInterface from "../GameInterface/GameInterface";
 
-function Monitor () {
+function Monitor({ children }) {
     return (
         <div className="monitor-container">
             <div className="monitor-screen">
-                {/* dont touch these */}
-                <GameInterface />
+                {children}
             </div>
 
             <div className="monitor-stand"></div>
@@ -14,4 +12,4 @@ function Monitor () {
     );
 }
 
-export default Monitor
+export default Monitor;

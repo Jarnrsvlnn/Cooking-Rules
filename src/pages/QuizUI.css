@@ -9,6 +9,7 @@
 
 /* The whole quiz fills its window: dark background, two columns side by side */
 .quiz-ui {
+    position: relative;
     display: flex;
     flex-direction: row;
     gap: 16px;
@@ -17,7 +18,7 @@
     height: 100%;
     background-color: #303030;
     color: #fefefe;
-    overflow: auto;   /* scrollbar if the window is too small */
+    overflow: auto;
 }
 
 /* ---------- Left column: the premises you already have ---------- */
@@ -202,4 +203,25 @@
     background-position: center;       
     background-size: auto 160%;        
     image-rendering: pixelated;        
+}
+
+.success-alert {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    background-color: rgba(0, 0, 0, 0.75);
+    text-align: center;
+    border-radius: 12px;
+}
+
+.success-alert h2 {
+    color: white;
+    font-size: 36px;
 }
