@@ -1,7 +1,5 @@
 /* eslint-disable no-unused-vars */
-import { useState } from "react";
 import "./GameInterface.css";
-import Home from "../../pages/Home";
 import QuizUI from "../../pages/QuizUI";
 
 function GameInterface () {

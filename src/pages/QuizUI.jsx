@@ -5,27 +5,9 @@ import { DndContext } from "@dnd-kit/core";
 import Premises from "../components/Premises";
 import Droppable from "../components/Droppable";
 import { problems } from "../data/problems";
-import { 
-    addition, 
-    conjunction, 
-    constructiveDilemma, 
-    disjunctiveSyllogism, 
-    hypotheticalSyllogism, 
-    modusPonens, 
-    modusTollens, 
-    simplification 
-} from "../logic/inference";   
-
-const ruleList = [
-    { id: crypto.randomUUID(), rule: "MP" },
-    { id: crypto.randomUUID(), rule: "MT" },
-    { id: crypto.randomUUID(), rule: "HS" },
-    { id: crypto.randomUUID(), rule: "DS" },    
-    { id: crypto.randomUUID(), rule: "CD" },
-    { id: crypto.randomUUID(), rule: "Simp" },
-    { id: crypto.randomUUID(), rule: "Conj" },
-    { id: crypto.randomUUID(), rule: "Add" },    
-];
+import { checkPremiseExists, checkCraftingSlots } from "../components/utils/helper";
+import { ruleList } from "../data/rules";
+import { decideRule } from "../logic/decideRule";
 
 function QuizUI () {
     const [craftingSlot, setCraftingSlot] = useState({
@@ -110,133 +92,27 @@ function QuizUI () {
         const premise1 = slots["premise-1"].premise.statement;
         const premise2 = slots["premise-2"] ? slots["premise-2"].premise.statement : null
         const rule = slots["rule-slot"].rule.rule;
-        const requiredPremiseCount = getRequiredPremises(rule)
 
-        if (requiredPremiseCount === 2) {
-            if (rule === "MP") {
-                const result = modusPonens(premise1, premise2);
+        const result = decideRule(rule, premise1, premise2, additionInputValue);
 
-                if (result) {
-                    setCraftingResult({
-                        id: crypto.randomUUID(),
-                        statement: result,
-                        derivedFrom: {
-                            premises: [slots["premise-1"].premise.id, slots["premise-2"].premise.id],
-                            rule: rule  
-                        }
-                    });
-                }
+        if (!result) return;
+
+        const usedPremises = slots["premise-2"]
+            ? [slots["premise-1"].premise.id, slots["premise-2"].premise.id]
+            : [slots["premise-1"].premise.id];
+
+        setCraftingResult({
+            id: crypto.randomUUID(),
+            statement: result,
+            derivedFrom: {
+                premises: usedPremises,
+                rule: rule  
             }
+        });
 
-            if (rule === "MT") {
-                const result = modusTollens(premise1, premise2);
-
-                if (result) {
-                    setCraftingResult({
-                        id: crypto.randomUUID(),
-                        statement: result,
-                        derivedFrom: {
-                            premises: [slots["premise-1"].premise.id, slots["premise-2"].premise.id],
-                            rule: rule
-                        }
-                    });
-                }
-            }
-
-            if (rule === "HS") {
-                const result = hypotheticalSyllogism(premise1, premise2);
-
-                if (result) {
-                    setCraftingResult({
-                        id: crypto.randomUUID(),
-                        statement: result,
-                        derivedFrom: {
-                            premises: [slots["premise-1"].premise.id, slots["premise-2"].premise.id],
-                            rule: rule
-                        }
-                    });
-                }
-            }
-
-            if (rule === "DS") {
-                const result = disjunctiveSyllogism(premise1, premise2);
-
-                if (result) {
-                    setCraftingResult({
-                        id: crypto.randomUUID(),
-                        statement: result,
-                        derivedFrom: {
-                            premises: [slots["premise-1"].premise.id, slots["premise-2"].premise.id],
-                            rule: rule
-                        }
-                    });
-                }
-            }
-
-            if (rule === "CD") {
-                const result = constructiveDilemma(premise1, premise2);
-
-                if (result) {
-                    setCraftingResult({
-                        id: crypto.randomUUID(),
-                        statement: result,
-                        derivedFrom: {
-                            premises: [slots["premise-1"].premise.id, slots["premise-2"].premise.id],
-                            rule: rule
-                        }
-                    });
-                }
-            }
-
-            if (rule === "Conj") {
-                const result = conjunction(premise1, premise2);
-
-                if (result) {
-                    setCraftingResult({
-                        id: crypto.randomUUID(),
-                        statement: result,
-                        derivedFrom: {
-                            premises: [slots["premise-1"].premise.id, slots["premise-2"].premise.id],
-                            rule: rule
-                        }
-                    });
-                }
-            }
-        }
-
-        if (requiredPremiseCount === 1) {
-            if (rule === "Simp") {
-                const result = simplification(premise1);
-
-                if (result) {
-                    setCraftingResult({
-                        id: crypto.randomUUID(),
-                        statement: result,
-                        derivedFrom: {
-                            premises: [slots["premise-1"].premise.id],
-                            rule: rule
-                        }
-                    });
-                }
-            }
-
-            if (rule === "Add") {
-                const result = addition(premise1, additionInputValue);
-
-                if (result) {
-                    setCraftingResult({
-                        id: crypto.randomUUID(),
-                        statement: result,
-                        derivedFrom: {
-                            premises: [slots["premise-1"].premise.id],
-                            rule: rule
-                        }
-                    });       
-                    
-                    setAdditionInputValue("")
-                    setShowAdditionInput(false)
-                }
-            }
+        if (rule === "Add") {
+            setAdditionInputValue("");
+            setShowAdditionInput(false);
         }
     }
 
@@ -340,42 +216,6 @@ function QuizUI () {
             </DndContext>
         </div>
     );
-}
-
-function checkPremiseExists(premises, statement) {
-    return premises.some(premise => premise.statement === statement);
-}
-
-function getRequiredPremises(rule) {
-    switch (rule) {
-        case "MP":
-        case "MT":
-        case "HS":
-        case "DS":
-        case "CD":
-        case "Conj":
-            return 2;
-
-        case "Simp":
-        case "Add":
-            return 1;
-
-        default:
-            return 0;
-    }
-}
-
-function checkCraftingSlots(craftingSlot) {
-    if (!craftingSlot["rule-slot"]) return false;
-    
-    const rule = craftingSlot["rule-slot"].rule.rule;
-    const premiseCount = getRequiredPremises(rule);
-    
-    if (premiseCount === 0) return false;
-    if (!craftingSlot["premise-1"]) return false;
-    if (premiseCount === 2 && !craftingSlot["premise-2"]) return false;
-        
-    return true;
 }
 
 export default QuizUI
