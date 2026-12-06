@@ -1,0 +1,25 @@
+.start {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 12;                 
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.start-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 32px;
+  letter-spacing: 3px;
+  animation: startBlink 1.4s ease-in-out infinite;
+}
+
+@keyframes startBlink {
+  50% { opacity: 0.3; }
+}

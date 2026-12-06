@@ -1,0 +1,237 @@
+/* closed window ay magiging invisible */
+.desktop .window {
+    width: 60%;
+    height: 70vh;
+    top: 6vh;
+    left: 20%;
+    position: absolute;
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;            /* kapag closed then events or yung window hindi maci-click */
+    transform: scale(2);
+    opacity: 0;
+    filter: blur(32px);
+    transition: transform .6s ease-in-out, opacity .6s, filter .6s;
+}
+
+/* when opened then mag t-transition using opacity */
+.desktop .window.opened {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+    filter: blur(0px);
+}
+
+/* ginamit yung !important para ma override, this the size thingy */
+.desktop .window.opened.maximized {
+    top: 0 !important;
+    left: 0 !important;
+    width: 100%;
+    height: 100vh;
+}
+
+
+.desktop .window .window-header {
+    width: 100%;
+    height: 42px;
+    background-color: #171717e8;
+    backdrop-filter: blur(12px);
+    display: flex;
+    padding-inline: 12px;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+    user-select: none;               /* this prevents highlighting kapag nag hold/drag yung user  */
+    touch-action: none;              /* lets users drag their tabs */
+}
+
+.desktop .window .window-header .window-name {
+    color: white;
+    font-weight: 300;
+    text-align: center;
+    width: 50%;
+    position: absolute;
+    left: 25%;
+    font-weight: lighter;
+    font-size: 20px;
+}
+
+.desktop .window .window-header .buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.desktop .window .window-header .buttons span {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    transition: .2s ease-in-out;
+    opacity: .8;
+    font-size: 10px;
+    font-weight: bolder;
+}
+
+.desktop .window .window-header .buttons span:hover {
+    opacity: 1;
+}
+
+.desktop .window .window-header .buttons .close {
+    background-color: #fe5d55;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: space-evenly;
+    justify-content: space-evenly;
+}
+
+.desktop .window .window-header .buttons .maximize {
+    background-color: #25c03c;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: space-evenly;
+    justify-content: space-evenly;
+}
+
+.desktop .window .window-header .buttons img {
+    width: 20px;
+    height: 20px;
+}
+
+.desktop .window iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    padding: 0 12px 0 12px;
+    background: #181818;
+}
+
+.desktop .window .window-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    backdrop-filter: blur(4px);
+}
+
+.desktop .window .window-content .icons {
+    display: flex;
+    flex-direction: row;
+    top: 10px;
+    left: 20px;
+}
+
+.desktop .window .window-content aside {
+    width: 300px;
+    height: 100%;
+    background-color: rgba(70, 70, 70, 0.95);
+    box-shadow: 7px 0px 18px -1px rgba(0, 0, 0, 0.5);
+}
+
+.desktop .window .window-content aside p {
+    color: white;
+    margin: 5px;
+    line-height: 1.5rem;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-family: monospace;
+    opacity: .9;
+    transition: .3s ease-in-out;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 5px;
+    padding-left: 5px;
+    margin-left: 15px;
+}
+
+.desktop .window .window-content aside p:hover {
+    opacity: 1;
+    background-color: #90909050;
+    padding-left: 10px;
+    border-radius: 4px;
+}
+
+.desktop .window .window-content aside p img {
+    width: 20px;
+    height: 20px;
+}
+
+.desktop .window .window-content aside .user {
+    display: block;
+    text-align: center;
+    padding: 20px;
+}
+
+.desktop .window .window-content aside .user img {
+    width: 100%;
+}
+
+.desktop .window .window-content aside .user h1 {
+    color: white;
+    padding: 10px;
+}
+
+/* ---------- Main area ---------- */
+.desktop .window .window-content main {
+    width: 100%;
+    height: 100%;
+    background-color: #303030;
+    display: flex;
+    justify-content: left;
+    align-items: flex-start;
+    padding: 0 12px 0 12px;
+    background: #303030;
+}
+
+.desktop .window .window-content main h1 {
+    color: #fefefe;
+    font-weight: 300;
+    text-align: center;
+    font-size: 10px;
+    font-family: monospace;
+    letter-spacing: 1px;
+}
+
+.desktop .window .window-content main h2 {
+    padding: 20px;
+    margin: 20px;
+    display: block;
+}
+
+.desktop .window:has(.quiz-ui) {
+    width: 84%;
+    height: 76vh;
+    top: 12vh;
+    left: 8%;
+}
+
+.desktop .window:has(.quiz-ui) .window-content {
+    height: calc(100% - 42px);
+}
+
+.desktop .window .window-content main.credits {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    padding: 24px;
+    overflow: auto;
+}
+
+.credits-title {
+    font-size: 64px;
+    letter-spacing: 4px;
+    color: #fefefe;
+    text-shadow: 2px 2px 4px black;
+}
+
+.credits-name {
+    font-size: 44px;
+    letter-spacing: 2px;
+    color: #fefefe;
+    opacity: .9;
+}

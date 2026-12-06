@@ -1,0 +1,23 @@
+/* stardew valley ui super lucky find */
+@font-face {
+  font-family: "Stardew Valley";
+  src: url("/font/StardewValley.woff2") format("woff2"),
+       url("/font/StardewValley.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;           
+  font-family: "Stardew Valley", sans-serif;
+  font-weight: 100;
+  letter-spacing: 1px;
+  cursor: url("/img/coursor.png"), auto;  /* custom cursor to heh */
+}
+
+html {
+  overflow: hidden;
+}
