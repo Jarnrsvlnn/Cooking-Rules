@@ -20,7 +20,11 @@ function QuizUI () {
     const [additionInputValue, setAdditionInputValue] = useState("");
     const [currentProblem, setCurrentProblem] = useState(0);
     const problem = problems[currentProblem]
-    const [premises, setPremises] = useState(problem.premises);
+    const [premises, setPremises] = useState(
+        problem.premises.map((premise, index) => (
+            {...premise, number: index + 1}
+        )
+    ));
     const [showSuccess, setShowSuccess] = useState(false);
 
     function handleDragEnd(event) {
@@ -87,6 +91,7 @@ function QuizUI () {
 
         const derivedPremise = {
             id: crypto.randomUUID(),
+            number: premises.length + 1,
             statement: statement,
             type: "derived",
             derivedFrom: derivedFrom
@@ -140,7 +145,12 @@ function QuizUI () {
         const nextProblem = currentProblem + 1;
         
         setCurrentProblem(nextProblem);
-        setPremises(problems[nextProblem].premises);
+        setPremises(
+            problems[nextProblem].premises.map((premise, index) => ({
+                ...premise,
+                number: index + 1
+            }))
+        );
         setShowSuccess(false);
 
         setCraftingSlot({
@@ -166,9 +176,17 @@ function QuizUI () {
             <DndContext onDragEnd={handleDragEnd}>
                 <div className="premise-container">
                     <div className="pre-defined-premise">
-                        {premises.map((premise) => 
-                            <div key={premise.id} className="current-premise-display">{premise.statement}</div>
-                        )}
+                        {premises.map((premise) => (
+                            <div key={premise.id} className="current-premise-display">
+                                {premise.number}. {premise.statement}
+
+                                {premise.type === "derived" && (
+                                    <> [{premise.derivedFrom.premises.map(id =>
+                                        premises.find(p => p.id === id).number
+                                    ).join(", ")} | {premise.derivedFrom.rule}]</>
+                                )}
+                            </div>
+                        ))}
                     </div>
 
                     <Droppable id="derived-slot" accepts="derived-premise"></Droppable>
