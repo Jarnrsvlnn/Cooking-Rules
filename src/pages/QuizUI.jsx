@@ -26,6 +26,17 @@ function QuizUI () {
     function handleDragEnd(event) {
         const draggedItem = event.active.data.current;
         const droppedZone = event.over?.data.current;
+        const craftingSlots = ["premise-1", "premise-2", "rule-slot"];
+
+        if (draggedItem.type === "slot-item") {
+            if (!craftingSlots.includes(event.over?.id)) {
+                setCraftingSlot({...craftingSlot, [draggedItem.slotID]: null});
+
+                setCraftingResult(null);
+            }
+
+            return;
+        }
 
         if (!droppedZone) return;
 
@@ -167,14 +178,18 @@ function QuizUI () {
                     <div className="upper-section">
                         <div className="craftables">
                             <Droppable id="premise-1" accepts="premise">
-                                {craftingSlot["premise-1"] ? craftingSlot["premise-1"].premise.statement : "insert premise 1"}
+                                {craftingSlot["premise-1"] ? 
+                                    (<Premises premise={craftingSlot["premise-1"].premise} type="premise" slotID="premise-1"/>) : "insert premise 1"
+                                }
                             </Droppable>
 
                             {showAdditionInput ? (
                                 <input type="text" value={additionInputValue} placeholder="Enter premise" onChange={handleAdditionInput}/>
                             ) : (
                                 <Droppable id="premise-2" accepts="premise">
-                                    {craftingSlot["premise-2"] ? craftingSlot["premise-2"].premise.statement : "insert premise 2"}
+                                    {craftingSlot["premise-2"] ? 
+                                        (<Premises premise={craftingSlot["premise-2"].premise} type="premise" slotID="premise-2"/>) : "insert premise 2"
+                                    }
                                 </Droppable>
                             )}
                             {showAdditionInput && (
@@ -185,7 +200,8 @@ function QuizUI () {
 
 
                             <Droppable id="rule-slot" accepts="rule">
-                                {craftingSlot["rule-slot"] ? craftingSlot["rule-slot"].rule.rule : "insert rule"}
+                                {craftingSlot["rule-slot"] ? 
+                                (<Rules rule={craftingSlot["rule-slot"].rule} slotID="rule-slot"/>) : "insert rule"}
                             </Droppable> 
                         </div>
 
