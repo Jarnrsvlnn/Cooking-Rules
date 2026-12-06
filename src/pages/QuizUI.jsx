@@ -27,8 +27,7 @@ const ruleList = [
     { id: crypto.randomUUID(), rule: "Add" },    
 ];
 
-function QuizUI ({ onClick }) {
-    const [premises, setPremises] = useState(problems[0].premises);
+function QuizUI () {
     const [craftingSlot, setCraftingSlot] = useState({
         "premise-1": null,
         "premise-2": null,
@@ -37,6 +36,10 @@ function QuizUI ({ onClick }) {
     const [craftingResult, setCraftingResult] = useState(null);
     const [showAdditionInput, setShowAdditionInput] = useState(false);
     const [additionInputValue, setAdditionInputValue] = useState("");
+    const [currentProblem, setCurrentProblem] = useState(0);
+    const problem = problems[currentProblem]
+    const [premises, setPremises] = useState(problem.premises);
+    const [showSuccess, setShowSuccess] = useState(false);
 
     function handleDragEnd(event) {
         const draggedItem = event.active.data.current;
@@ -99,6 +102,8 @@ function QuizUI ({ onClick }) {
         const updatedPremise = [...premises, derivedPremise];
 
         setPremises(updatedPremise)
+
+        if (statement === problem.conclusion) setShowSuccess(true); 
     }
 
     function handleCrafting(slots) {
@@ -239,8 +244,38 @@ function QuizUI ({ onClick }) {
         setAdditionInputValue(e.target.value)
     }
 
+    function handleNextProblem() {
+        if (currentProblem === problems.length - 1) {
+            // completion of game
+            return;
+        }
+
+        const nextProblem = currentProblem + 1;
+        
+        setCurrentProblem(nextProblem);
+        setPremises(problems[nextProblem].premises);
+        setShowSuccess(false);
+
+        setCraftingSlot({
+            "premise-1": null,
+            "premise-2": null,
+            "rule-slot": null
+        });
+
+        setCraftingResult(null)
+        setShowAdditionInput(false);
+        setAdditionInputValue("");
+    }
+
     return (
         <div className="quiz-ui">
+            {showSuccess && (
+                <div className="success-alert">
+                    <h2>Problem Completed</h2>
+                    <button onClick={handleNextProblem}>Next Problem</button>
+                </div>
+            )}
+
             <DndContext onDragEnd={handleDragEnd}>
                 <div className="premise-container">
                     <div className="pre-defined-premise">
