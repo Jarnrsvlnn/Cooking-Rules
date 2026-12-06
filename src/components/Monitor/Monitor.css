@@ -1,3 +1,10 @@
+.monitor-screen {
+    position: relative;
+    width: min(2500px, 96vw);
+    aspect-ratio: 16 / 7;
+    overflow: hidden;
+}
+
 .monitor-container {
     display: flex;
     align-items: center;

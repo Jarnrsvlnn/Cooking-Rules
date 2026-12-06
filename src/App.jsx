@@ -4,6 +4,7 @@ import Start from "./components/Start/Start.jsx";
 import Boot from "./components/Boot/Boot.jsx";
 import Desktop from "./components/Desktop/Desktop.jsx";
 import ClickSound from "./components/ClickSound.jsx";
+import Monitor from "./components/Monitor/Monitor.jsx";
 
 export default function App() {
   const [stage, setStage] = useState("start");
@@ -24,7 +25,7 @@ export default function App() {
   }
 
   return (
-    <>
+    <Monitor>
       <ClickSound />
 
       <Desktop booted={stage === "desktop"} />
@@ -40,6 +41,6 @@ export default function App() {
           onDone={() => setStage("desktop")}
         />
       )}
-    </>
+    </Monitor>
   );
 }
