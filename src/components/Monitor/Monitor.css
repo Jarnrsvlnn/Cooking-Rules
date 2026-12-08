@@ -3,6 +3,8 @@
     width: min(2500px, 96vw);
     aspect-ratio: 16 / 7;
     overflow: hidden;
+    border: 1rem solid transparent;
+    border-image: url("/img/dark-wood.jpg") 30 round;
 }
 
 .monitor-container {
@@ -11,4 +13,6 @@
     justify-content: center;
     min-height: 100vh;
     padding: 3rem;
+    overflow: hidden;
+    background-image: url("/img/wood.jpg");
 }

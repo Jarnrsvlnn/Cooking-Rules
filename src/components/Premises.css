@@ -10,8 +10,8 @@
     font-size: 20px;
     text-align: center;
     color: #ffffff;
-    background-color: #5a5a5a;
-    border: 1px solid #ffffff40;
+    background-color: #955d28;
+    border: 0.3rem outset #613c19;
     border-radius: 12px;
     cursor: grab;
     user-select: none;     /* no text highlighting while dragging */
@@ -19,7 +19,7 @@
     transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
 }
 .draggable-premise:hover {
-    background-color: #6e6e6e;
+    background-color: #825023;
 }
 
 /* While being dragged: float above everything with a shadow.

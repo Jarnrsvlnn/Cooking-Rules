@@ -113,8 +113,7 @@ function QuizUI () {
 
         if (!result) return;
 
-        const usedPremises = slots["premise-2"]
-            ? [slots["premise-1"].premise.id, slots["premise-2"].premise.id]
+        const usedPremises = slots["premise-2"] ? [slots["premise-1"].premise.id, slots["premise-2"].premise.id]
             : [slots["premise-1"].premise.id];
 
         setCraftingResult({
