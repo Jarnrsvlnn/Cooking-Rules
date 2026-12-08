@@ -5,15 +5,15 @@ export default function Explorer({ items }) {
         <>
             <aside>
                 <div className="user">
-                    <img src="/img/user0.png" alt="" />
+                    <img src={`${import.meta.env.BASE_URL}img/user0.png`} alt="" />
                 </div>
 
                 <div>
-                    <p><img src="/img/star.png" alt="" /> favorites</p>
-                    <p><img src="/img/folder.png" alt="" /> downloads</p>
-                    <p><img src="/img/files.png" alt="" /> documents</p>
-                    <p><img src="/img/trash.png" alt="" /> trash</p>
-                    <p><img src="/img/dwarf.png" alt="" /> C:/system</p>
+                    <p><img src={`${import.meta.env.BASE_URL}img/star.png`} alt="" /> favorites</p>
+                    <p><img src={`${import.meta.env.BASE_URL}img/folder.png`} alt="" /> downloads</p>
+                    <p><img src={`${import.meta.env.BASE_URL}img/files.png`} alt="" /> documents</p>
+                    <p><img src={`${import.meta.env.BASE_URL}img/trash.png`} alt="" /> trash</p>
+                    <p><img src={`${import.meta.env.BASE_URL}img/dwarf.png`} alt="" /> C:/system</p>
                 </div>
             </aside>
 

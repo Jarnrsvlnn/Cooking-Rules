@@ -10,8 +10,8 @@
     font-size: 20px;
     text-align: center;
     color: #ffffff;
-    background-color: #25c03c60;
-    border: 1px solid #25c03c;
+    background-color: #955d28;
+    border: 0.3rem outset #613c19;
     border-radius: 12px;
     cursor: grab;
     user-select: none;
@@ -19,7 +19,7 @@
     transition: background-color 0.2s ease-in-out;
 }
 .draggable-rules:hover {
-    background-color: #25c03c90;
+    background-color: #825023;
 }
 
 .draggable-rules[aria-pressed="true"] {

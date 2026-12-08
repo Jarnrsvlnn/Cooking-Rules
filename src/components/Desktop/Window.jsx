@@ -68,10 +68,10 @@ export default function Window({ title, opened, zIndex, onFocus, onClose, childr
         <section className="buttons">
           {/* !maximized flips true to false and back */}
           <span className="maximize" onClick={() => setMaximized(!maximized)}>
-            <img src="/img/maximize.png" alt="maximize" />
+            <img src={`${import.meta.env.BASE_URL}img/maximize.png`} alt="maximize" />
           </span>
           <span className="close" onClick={handleClose}>
-            <img src="/img/close.png" alt="close" />
+            <img src={`${import.meta.env.BASE_URL}img/close.png`} alt="close" />
           </span>
         </section>
         <span className="window-name">{title}</span>

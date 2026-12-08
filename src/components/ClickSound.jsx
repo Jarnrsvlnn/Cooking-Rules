@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 export default function ClickSound() {
   useEffect(() => {
-    const clickSound = new Audio("/audio/mouse.mp3");
+    const clickSound = new Audio(`${import.meta.env.BASE_URL}audio/mouse.mp3`);
     clickSound.preload = "auto";
     clickSound.volume = 0.4;
 

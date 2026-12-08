@@ -9,14 +9,14 @@ export default function Dock({ onOpen, autoPlay }) {
                
                 <img
                     className="dock-quiz"
-                    src="/img/m3.png"
+                    src={`${import.meta.env.BASE_URL}img/m3.png`}
                     alt="quiz"
                     onClick={() => onOpen("quiz")}
                 />
 
                 <img
                     className="dock-credits"
-                    src="/img/m4.png"
+                    src={`${import.meta.env.BASE_URL}img/m4.png`}
                     alt="credits"
                     onClick={() => onOpen("credits")}
                 />

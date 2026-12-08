@@ -16,7 +16,7 @@
     padding: 16px;
     width: 100%;
     height: 100%;
-    background-color: #303030;
+    background-color: #e58c39;
     color: #fefefe;
     overflow: auto;
 }
@@ -29,7 +29,8 @@
     flex-direction: column;
     gap: 8px;
     padding: 16px;
-    background-color: rgba(70, 70, 70, 0.95);
+    background-color: #613c19;
+    border: 0.5rem ridge #92561d;
     border-radius: 12px;
     box-shadow: 7px 0px 18px -1px rgba(0, 0, 0, 0.5);
 }
@@ -45,13 +46,13 @@
     padding: 8px 12px;
     font-size: 20px;
     color: #fefefe;
-    background-color: #404040;
+    background-color: #492a0e;
     border: 1px solid #ffffff20;
     border-radius: 8px;
     transition: 0.2s ease-in-out;
 }
 .current-premise-display:hover {
-    background-color: #90909050;
+    background-color: #613c19;
 }
 
 /* ---------- Right column: the crafting table ---------- */
@@ -63,7 +64,7 @@
     align-items: center;
     gap: 20px;
     padding: 16px;
-    background-color: rgba(70, 70, 70, 0.95);
+    background-color: #b47132;
     border-radius: 12px;
 }
 
@@ -82,8 +83,8 @@
     flex-direction: column;
     gap: 8px;
     padding: 10px;
-    background-color: #404040;
-    border: 1px solid #ffffff30;
+    background-color: #895524;
+    border: 1px solid #613c19;
     border-radius: 12px;
 }
 
@@ -95,15 +96,15 @@
     min-width: 9rem;
     min-height: 5rem;
     padding: 8px;
-    background-color: #25c03c20;
-    border: 2px dashed #25c03c;
+    background-color: #613c19;
+    border: 2px dashed gray;
     border-radius: 12px;
 }
 
 /* The result item once it appears (green, so it stands out) */
 .derived-premise .draggable-premise {
-    background-color: #25c03c;
-    border-color: #ffffff;
+    background-color: #895524;
+    border-color: #613c19;
 }
 
 /* Bottom row: premise inventory and rules inventory */
@@ -125,8 +126,8 @@
     gap: 8px;
     min-height: 8rem;
     padding: 10px;
-    background-color: #404040;
-    border: 1px solid #ffffff30;
+    background-color: #613c19;
+    border: 1px solid #613c19;
     border-radius: 12px;
 }
 
@@ -136,7 +137,7 @@
     flex: 0 0 100%;
     font-size: 16px;
     letter-spacing: 2px;
-    color: #ffffff80;
+    color: #613c19;
 }
 .premise-inventory::before { content: "premises"; }
 .rules-inventory::before   { content: "rules"; }
@@ -152,13 +153,13 @@
     font-size: 20px;
     text-align: center;
     color: #fefefe;
-    background-color: #303030;
+    background-color: #613c19;
     border: 2px dashed #ffffff40;
     border-radius: 12px;
     transition: 0.2s ease-in-out;
 }
 .inserted-item:hover {
-    background-color: #90909050;
+    background-color: #895524;
 }
 /* The empty slot on the left column shows a hint */
 .inserted-item:empty::before {
@@ -172,10 +173,10 @@
     padding: 6px 12px;
     font-size: 20px;
     color: #fefefe;
-    background-color: #303030;
+    background-color: #613c19;
     border: 2px dashed #ffffff40;
     border-radius: 12px;
-    outline: none;
+    outline: none;      
 }
 .quiz-ui input:focus {
     border-color: #25c03c;

@@ -9,16 +9,17 @@ import "./Desktop.css";
 
 // The files shown inside the computer window
 const computerItems = [
-    { image: "/img/icon1.png", name: "images" },
-    { image: "/img/icon1.png", name: "games" },
-    { image: "/img/icon1.png", name: "movies" },
+    { image: `${import.meta.env.BASE_URL}img/icon1.png`, name: "images" },
+    { image: `${import.meta.env.BASE_URL}img/icon1.png`, name: "games" },
+    { image: `${import.meta.env.BASE_URL}img/icon1.png`, name: "movies" },
 ];
 
 // The files shown inside the trash window
 const trashItems = [
-    { image: "/img/t2.png", name: "mod_list.txt" },
-    { image: "/img/t2.png", name: "testing.txt" },
-    { image: "/img/t1.png", name: "bad-vibes.mp3" },
+    { label: "computer", image: `${import.meta.env.BASE_URL}img/dwarf.png`, opens: "computer" },
+    { label: "favorites", image: `${import.meta.env.BASE_URL}img/star.png`, opens: "computer" },
+    { label: "documents", image: `${import.meta.env.BASE_URL}img/files.png`, opens: "computer" },
+    { label: "trash", image: `${import.meta.env.BASE_URL}img/trash.png`, opens: "trash" },
 ];
 
 // Every window. To add one, add one more object here.
@@ -31,10 +32,10 @@ const windows = [
 
 // The icons on the left. "opens" is the id of the window each one opens.
 const icons = [
-    { label: "computer", image: "/img/dwarf.png", opens: "computer" },
-    { label: "favorites", image: "/img/star.png", opens: "computer" },
-    { label: "documents", image: "/img/files.png", opens: "computer" },
-    { label: "trash", image: "/img/trash.png", opens: "trash" },
+    { label: "computer", image: `${import.meta.env.BASE_URL}img/dwarf.png`, opens: "computer" },
+    { label: "favorites", image: `${import.meta.env.BASE_URL}img/star.png`, opens: "computer" },
+    { label: "documents", image: `${import.meta.env.BASE_URL}img/files.png`, opens: "computer" },
+    { label: "trash", image: `${import.meta.env.BASE_URL}img/trash.png`, opens: "trash" },
 ];
 
 // "booted" is true once the loading screen has finished
@@ -56,13 +57,13 @@ export default function Desktop({ booted }) {
     return (
         <div className="desktop">
             {/* Decorations that float across the screen */}
-            <img src="/img/stars.png" className="stars1" alt="" />
-            <img src="/img/stars.png" className="stars2" alt="" />
-            <img src="/img/bird.gif" className="bird1" alt="" />
-            <img src="/img/bird.gif" className="bird2" alt="" />
+            <img src={`${import.meta.env.BASE_URL}img/stars.png`} className="stars1" alt="" />
+            <img src={`${import.meta.env.BASE_URL}img/stars.png`} className="stars2" alt="" />
+            <img src={`${import.meta.env.BASE_URL}img/bird.gif`} className="bird1" alt="" />
+            <img src={`${import.meta.env.BASE_URL}img/bird.gif`} className="bird2" alt="" />
 
             {/* The title, centered at the top */}
-            <img src="/img/title.png" className="title-logo" alt="Stardew Quiz" />
+            <img src={`${import.meta.env.BASE_URL}img/title.png`} className="title-logo" alt="Stardew Quiz" />
 
             {/* One Window per entry; "opened" decides if it is visible */}
             {windows.map((win) => (

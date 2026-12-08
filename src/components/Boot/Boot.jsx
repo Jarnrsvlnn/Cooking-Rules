@@ -20,7 +20,7 @@ export default function Boot({
 
     async function playBootSound() {
       try {
-        const response = await fetch("/audio/cat.mp3");
+        const response = await fetch(`${import.meta.env.BASE_URL}audio/cat.mp3`);
 
         if (!response.ok) {
           throw new Error("Could not load cat.mp3");
@@ -79,7 +79,11 @@ export default function Boot({
   return (
     <section className={leaving ? "booting leaving" : "booting"}>
       <img
-        src={completed ? "/img/loadingdone.png" : "/img/loading.png"}
+        src={
+            completed
+                ? `${import.meta.env.BASE_URL}img/loadingdone.png`
+                : `${import.meta.env.BASE_URL}img/loading.png`
+        }
         alt="loading"
       />
     </section>
